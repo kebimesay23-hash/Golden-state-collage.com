@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSCOTMS - Golden State College</title>
+    <style>
+        :root { 
+            --primary: #002366; 
+            --gold: #D4AF37; 
+            --light-bg: #f8fafc; 
+            --white: #ffffff; 
+            --text-dark: #1e293b;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--light-bg); margin: 0; color: var(--text-dark); }
+        
+        /* LOGIN PAGE */
+        #login-page { 
+            background: linear-gradient(135deg, var(--primary) 0%, #004080 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center; 
+        }
+        .login-card { 
+            background: white; padding: 45px; border-radius: 25px; width: 380px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); text-align: center; border-bottom: 8px solid var(--gold);
+        }
+        .college-icon { font-size: 60px; color: var(--primary); margin-bottom: 10px; }
+
+        /* HEADER */
+        header { background: var(--primary); color: white; padding: 15px 40px; border-bottom: 4px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
+        .nav-bar { background: white; display: flex; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-item { padding: 15px 25px; cursor: pointer; font-weight: 600; color: #64748b; transition: 0.3s; }
+        .nav-item.active { color: var(--primary); border-bottom: 3px solid var(--primary); background: #f1f5f9; }
+
+        /* CONTAINER & CARDS */
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); display: none; }
+        .card.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* INPUTS & FORM */
+        .form-section { background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 25px; border: 1px solid #e2e8f0; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        input, select { padding: 12px; border: 1.5px solid #e2e8f0; border-radius: 8px; width: 100%; box-sizing: border-box; font-size: 15px; }
+        button { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+        
+        .btn-reg { background: var(--gold); color: black; margin-bottom: 10px; }
+        .btn-submit { background: #10b981; }
+        .btn-delete { background: #ef4444; width: auto; padding: 5px 12px; font-size: 12px; }
+
+        /* TABLES */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 14px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        th { background: #f1f5f9; color: var(--primary); font-weight: bold; }
+
+        .footer { text-align: center; margin-top: 50px; padding: 25px; color: #94a3b8; font-weight: 600; border-top: 1px solid #e2e8f0; }
+        @media print { .nav-bar, button, header, .no-print { display: none !important; } }
+    </style>
+</head>
+<body>
+
+<div id="login-page">
+    <div class="login-card">
+        <div class="college-icon">🏛️</div>
+        <h2 style="color: var(--primary); margin: 0; font-size: 26px;">GOLDEN STATE</h2>
+        <p style="color: #64748b; margin-bottom: 30px;">Teacher Management System</p>
+        <div class="form-group">
+            <select id="login-role">
+                <option value="user">User / ተቆጣጣሪ</option>
+                <option value="admin">System Admin / አስተዳዳሪ</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <input type="password" id="login-pass" placeholder="Password / ይለፍ ቃል">
+        </div>
+        <button onclick="handleLogin()" style="width: 100%;">Sign In / ግባ</button>
+    </div>
+</div>
+
+<div id="main-system" style="display:none;">
+    <header>
+        <div style="font-weight: 800; font-size: 20px;">GSC <span style="color: var(--gold);">SYSTEM</span></div>
+        <button onclick="location.reload()" style="width: auto; background: var(--gold); color: black; padding: 8px 20px;">Logout</button>
+    </header>
+
+    <div class="nav-bar">
+        <div id="tab-u" class="nav-item" onclick="showTab('user-card')">Attendance & Registry / ምዝገባ</div>
+        <div id="tab-a" class="nav-item" onclick="showTab('admin-card')">Admin Approval / ማፅደቂያ</div>
+        <div id="tab-r" class="nav-item" onclick="showTab('report-card')">Payroll Report / ሪፖርት</div>
+    </div>
+
+    <div class="container">
+        <div id="user-card" class="card">
+            <h3 style="color: var(--primary);">👤 Teacher Registry / አዲስ አስተማሪ መዝግብ</h3>
+            <div class="form-section">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Full Name / ሙሉ ስም</label>
+                        <input type="text" id="reg-name" placeholder="Abebe Kebede">
+                    </div>
+                    <div class="form-group">
+                        <label>Skill or Department / ሙያ</label>
+                        <input type="text" id="reg-skill" placeholder="IT / Nursing / Accounting">
+                    </div>
+                </div>
+                <button class="btn-reg" onclick="addTeacher()">Add to List / አስተማሪውን መዝግብ</button>
+            </div>
+
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+            <h3 style="color: var(--primary);">🕒 Daily Session Entry / የዕለት ሰዓት ምዝገባ</h3>
+            <div class="form-section">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Select Teacher / አስተማሪ ይምረጡ</label>
+                        <select id="t-select-entry"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date / ቀን (E.C)</label>
+                        <input type="text" id="t-date" placeholder="e.g., 05/06/2018">
+                    </div>
+                    <div class="form-group">
+                        <label>Start Time / መግቢያ (Local)</label>
+                        <input type="time" id="t-start">
+                    </div>
+                    <div class="form-group">
+                        <label>End Time / መውጫ (Local)</label>
+                        <input type="time" id="t-end">
+                    </div>
+                </div>
+                <button class="btn-submit" onclick="submitAttendance()">Submit Record / ለርክክብ ላክ</button>
+            </div>
+        </div>
+
+        <div id="admin-card" class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>🔐 Pending Approvals / ማፅደቂያ</h3>
+                <button onclick="approveAll()" style="background: #10b981; width: auto; padding: 10px 25px;">Approve All</button>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>Trainer</th><th>Time Range</th><th>Total Hrs</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-body"></tbody>
+            </table>
+        </div>
+
+        <div id="report-card" class="card">
+            <h3>📊 Monthly Payroll Summary / ወርሃዊ ሪፖርት</h3>
+            <table id="report-table">
+                <thead>
+                    <tr><th>Teacher Name</th><th>Department</th><th>Total Hours</th><th>Action</th></tr>
+                </thead>
+                <tbody id="report-body"></tbody>
+            </table>
+            <button onclick="window.print()" style="margin-top: 25px; background: #334155; width: auto; padding: 12px 35px;">Print / PDF</button>
+        </div>
+
+        <div class="footer">
+            Developed by <span style="color: var(--primary);">Kebar Mesay</span> | © 2026 GSCOTMS
+        </div>
+    </div>
+</div>
+
+<script>
+    let db = JSON.parse(localStorage.getItem('gsc_db')) || [];
+    let trainers = JSON.parse(localStorage.getItem('gsc_trainers')) || [];
+
+    function handleLogin() {
+        const role = document.getElementById('login-role').value;
+        const pass = document.getElementById('login-pass').value;
+        if ((role === 'admin' && pass === 'admin123') || (role === 'user' && pass === 'user123')) {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('main-system').style.display = 'block';
+            if(role === 'user') {
+                document.getElementById('tab-a').style.display = 'none';
+                document.getElementById('tab-r').style.display = 'none';
+            }
+            refreshUI();
+            showTab('user-card');
+        } else { alert("Incorrect Password!"); }
+    }
+
+    function showTab(id) {
+        document.querySelectorAll('.card, .nav-item').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        const tabMap = {'user-card':'tab-u', 'admin-card':'tab-a', 'report-card':'tab-r'};
+        document.getElementById(tabMap[id]).classList.add('active');
+        if(id === 'report-card') loadReport();
+        refreshUI();
+    }
+
+    function addTeacher() {
+        const name = document.getElementById('reg-name').value;
+        const skill = document.getElementById('reg-skill').value;
+        if(name && skill) {
+            trainers.push({ id: Date.now(), name, skill });
+            localStorage.setItem('gsc_trainers', JSON.stringify(trainers));
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-skill').value = '';
+            alert("Barsiisaan Galmaa'era! / Teacher Added!");
+            refreshUI();
+        } else { alert("Maqaa fi Ogummaa guutaa!"); }
+    }
+
+    function submitAttendance() {
+        const name = document.getElementById('t-select-entry').value;
+        const date = document.getElementById('t-date').value;
+        const start = document.getElementById('t-start').value;
+        const end = document.getElementById('t-end').value;
+
+        if(!name || !date || !start || !end) return alert("Fill all fields!");
+
+        let s = new Date("1970-01-01 " + start);
+        let e = new Date("1970-01-01 " + end);
+        let diff = (e - s) / 1000 / 60 / 60;
+
+        if(diff <= 0) return alert("End time must be after start time!");
+
+        db.push({ id: Date.now(), name, date, timeRange: start + " - " + end, hrs: diff.toFixed(2), status: 'Pending' });
+        localStorage.setItem('gsc_db', JSON.stringify(db));
+        alert("Submitted for approval!");
+        refreshUI();
+    }
+
+    function refreshUI() {
+        const sel = document.getElementById('t-select-entry');
+        sel.innerHTML = trainers.map(t => `<option value="${t.name}">${t.name} (${t.skill})</option>`).join('') || '<option>Register teachers first</option>';
+
+        const pending = db.filter(r => r.status === 'Pending');
+        document.getElementById('admin-body').innerHTML = pending.map(r => `
+            <tr><td>${r.date}</td><td>${r.name}</td><td>${r.timeRange}</td><td>${r.hrs}</td>
+            <td><button class="btn-delete" onclick="deleteRecord(${r.id})">Delete</button></td></tr>
+        `).join('');
+    }
+
+    function approveAll() {
+        db.forEach(r => r.status = 'Approved');
+        localStorage.setItem('gsc_db', JSON.stringify(db));
+        alert("Approved!");
+        refreshUI();
+    }
+
+    function deleteRecord(id) {
+        if(confirm("Delete this entry?")) {
+            db = db.filter(r => r.id !== id);
+            localStorage.setItem('gsc_db', JSON.stringify(db));
+            refreshUI();
+            if(document.getElementById('report-card').classList.contains('active')) loadReport();
+        }
+    }
+
+    function loadReport() {
+        const approved = db.filter(r => r.status === 'Approved');
+        let summary = {};
+        approved.forEach(r => {
+            if(!summary[r.name]) summary[r.name] = { hrs: 0, skill: trainers.find(t=>t.name===r.name)?.skill || "-" };
+            summary[r.name].hrs += parseFloat(r.hrs);
+        });
+        document.getElementById('report-body').innerHTML = Object.keys(summary).map(name => `
+            <tr><td>${name}</td><td>${summary[name].skill}</td><td>${summary[name].hrs.toFixed(2)}</td>
+            <td><button class="btn-delete" onclick="deleteByName('${name}')">Clear</button></td></tr>
+        `).join('');
+    }
+
+    function deleteByName(name) {
+        if(confirm(`Delete all data for ${name}?`)) {
+            db = db.filter(r => r.name !== name);
+            localStorage.setItem('gsc_db', JSON.stringify(db));
+            loadReport();
+        }
+    }
+</script>
+</body>
+</html>
